@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>priyansh.com — Top Mobile Games</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0d18;
+    --surface:#12172b;
+    --surface-2:#181f3a;
+    --line:#262e52;
+    --cyan:#00e5ff;
+    --pink:#ff2e63;
+    --amber:#ffc145;
+    --text:#e9ecf7;
+    --muted:#8a90b3;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:
+      radial-gradient(1200px 600px at 10% -10%, rgba(0,229,255,.08), transparent 60%),
+      radial-gradient(1000px 500px at 100% 0%, rgba(255,46,99,.10), transparent 55%),
+      var(--bg);
+    color:var(--text);
+    font-family:'Rubik', sans-serif;
+    min-height:100vh;
+  }
+  h1,h2,h3,.display{font-family:'Chakra Petch', sans-serif;}
+
+  /* ===== NAV ===== */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(10,13,24,.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-wrap{
+    max-width:1180px; margin:0 auto; padding:16px 24px;
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+  }
+  .logo{
+    display:flex; align-items:center; gap:10px;
+    font-family:'Chakra Petch'; font-weight:700; font-size:1.15rem; letter-spacing:.5px;
+  }
+  .logo .mark{
+    width:34px;height:34px;border-radius:8px;
+    background:linear-gradient(135deg, var(--cyan), var(--pink));
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.1rem; box-shadow:0 0 18px rgba(0,229,255,.35);
+  }
+  nav{display:flex; gap:4px; background:var(--surface); padding:4px; border-radius:10px; border:1px solid var(--line);}
+  nav button{
+    font-family:'Chakra Petch'; font-weight:600; font-size:.82rem; letter-spacing:.3px;
+    color:var(--muted); background:transparent; border:none; padding:9px 16px;
+    border-radius:7px; cursor:pointer; transition:.2s;
+  }
+  nav button.active{background:linear-gradient(135deg, rgba(0,229,255,.18), rgba(255,46,99,.18)); color:var(--text);}
+  nav button:hover{color:var(--text);}
+
+  .page{display:none; animation:fade .35s ease;}
+  .page.active{display:block;}
+  @keyframes fade{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);}}
+
+  /* ===== HERO ===== */
+  .hero{
+    max-width:1180px; margin:0 auto; padding:64px 24px 40px;
+    display:grid; grid-template-columns:1.1fr .9fr; gap:40px; align-items:center;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'Chakra Petch'; font-size:.75rem; letter-spacing:1.5px; text-transform:uppercase;
+    color:var(--cyan); border:1px solid rgba(0,229,255,.35); padding:6px 12px; border-radius:100px;
+    margin-bottom:18px;
+  }
+  .eyebrow::before{content:"●"; color:var(--pink); font-size:.6rem;}
+  .hero h1{
+    font-size:clamp(2.2rem, 4.5vw, 3.4rem); line-height:1.08; font-weight:700;
+    margin-bottom:18px;
+  }
+  .hero h1 span{
+    background:linear-gradient(135deg, var(--cyan), var(--pink));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .hero p{color:var(--muted); font-size:1.02rem; max-width:520px; margin-bottom:26px; line-height:1.6;}
+  .hero-stats{display:flex; gap:28px;}
+  .hero-stats div b{display:block; font-family:'Chakra Petch'; font-size:1.6rem; color:var(--text);}
+  .hero-stats div span{font-size:.78rem; color:var(--muted);}
+  .search-bar{
+    display:flex; gap:10px; margin-top:28px; max-width:480px;
+  }
+  .search-bar input{
+    flex:1; background:var(--surface); border:1px solid var(--line); color:var(--text);
+    padding:13px 16px; border-radius:9px; font-family:'Rubik'; font-size:.9rem; outline:none;
+  }
+  .search-bar input:focus{border-color:var(--cyan);}
+  .search-bar input::placeholder{color:var(--muted);}
+
+  .hero-panel{
+    background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:22px;
+    position:relative; overflow:hidden;
+  }
+  .hero-panel::before{
+    content:""; position:absolute; inset:0;
+    background:linear-gradient(135deg, rgba(0,229,255,.06), rgba(255,46,99,.06));
+  }
+  .rank-row{
+    display:flex; align-items:center; gap:14px; padding:11px 6px;
+    border-bottom:1px solid var(--line); position:relative;
+  }
+  .rank-row:last-child{border-bottom:none;}
+  .rank-num{
+    font-family:'Chakra Petch'; font-weight:700; font-size:1.1rem; width:26px; color:var(--amber);
+  }
+  .rank-icon{width:34px;height:34px;border-radius:8px; display:flex;align-items:center;justify-content:center; font-size:1rem; flex-shrink:0;}
+  .rank-name{font-size:.88rem; font-weight:500;}
+  .rank-genre{font-size:.72rem; color:var(--muted); margin-left:auto;}
+
+  /* ===== SECTION HEADERS ===== */
+  .section{max-width:1180px; margin:0 auto; padding:20px 24px 70px;}
+  .section-head{display:flex; align-items:baseline; justify-content:space-between; margin-bottom:28px; flex-wrap:wrap; gap:12px;}
+  .section-head h2{font-size:1.6rem;}
+  .section-head p{color:var(--muted); font-size:.88rem;}
+
+  /* ===== GAME GRID ===== */
+  .grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(270px,1fr)); gap:16px;}
+  .card{
+    background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:18px;
+    position:relative; transition:.2s; overflow:hidden;
+  }
+  .card:hover{border-color:rgba(0,229,255,.4); transform:translateY(-3px);}
+  .card .badge{
+    position:absolute; top:14px; right:14px;
+    font-family:'Chakra Petch'; font-weight:700; font-size:.95rem;
+    color:var(--bg); background:var(--amber); width:28px;height:28px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .card-top{display:flex; align-items:center; gap:12px; margin-bottom:14px;}
+  .icon-tile{
+    width:48px; height:48px; border-radius:11px; display:flex; align-items:center; justify-content:center;
+    font-size:1.4rem; flex-shrink:0;
+  }
+  .card h3{font-size:1.02rem; font-weight:600; margin-bottom:3px;}
+  .tag{
+    display:inline-block; font-size:.68rem; color:var(--cyan); background:rgba(0,229,255,.1);
+    padding:2px 9px; border-radius:100px; font-family:'Chakra Petch'; letter-spacing:.3px;
+  }
+  .card p.desc{font-size:.82rem; color:var(--muted); line-height:1.55; margin-bottom:14px; min-height:42px;}
+  .card-foot{display:flex; align-items:center; justify-content:space-between; font-size:.78rem; color:var(--muted);}
+  .stars{color:var(--amber); letter-spacing:1px;}
+  .hidden{display:none !important;}
+
+  /* ===== CATEGORIES PAGE ===== */
+  .cat-block{margin-bottom:46px;}
+  .cat-title{
+    display:flex; align-items:center; gap:12px; margin-bottom:18px;
+  }
+  .cat-title .dot{width:10px;height:10px;border-radius:50%;}
+  .cat-title h3{font-size:1.15rem;}
+  .cat-title span{color:var(--muted); font-size:.8rem;}
+
+  /* ===== ABOUT PAGE ===== */
+  .about-wrap{max-width:760px; margin:0 auto; padding:64px 24px;}
+  .about-wrap h2{font-size:2rem; margin-bottom:16px;}
+  .about-wrap p{color:var(--muted); line-height:1.75; margin-bottom:16px; font-size:.96rem;}
+  .about-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:34px;}
+  .about-card{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:20px;}
+  .about-card h4{font-family:'Chakra Petch'; font-size:.95rem; margin-bottom:8px; color:var(--cyan);}
+  .about-card p{font-size:.82rem; margin:0; color:var(--muted);}
+  .contact-box{
+    margin-top:34px; background:linear-gradient(135deg, rgba(0,229,255,.08), rgba(255,46,99,.08));
+    border:1px solid var(--line); border-radius:14px; padding:24px;
+  }
+
+  footer{border-top:1px solid var(--line); padding:24px; text-align:center; color:var(--muted); font-size:.78rem;}
+
+  @media(max-width:820px){
+    .hero{grid-template-columns:1fr;}
+    .nav-wrap{flex-direction:column; align-items:stretch;}
+    nav{overflow-x:auto;}
+    .about-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <div class="logo"><div class="mark">🎮</div> priyansh.com</div>
+    <nav>
+      <button class="nav-btn active" data-page="home">Home</button>
+      <button class="nav-btn" data-page="categories">Categories</button>
+      <button class="nav-btn" data-page="about">About</button>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= PAGE 1: HOME ================= -->
+<section class="page active" id="page-home">
+  <div class="hero">
+    <div>
+      <div class="eyebrow">Live Rankings · 2026</div>
+      <h1>India ke <span>Top Mobile Games</span>, ek hi jagah</h1>
+      <p>Free Fire se lekar Bus Simulator tak — sabse zyada khele jaane wale 30 mobile games ki poori list, rating aur genre ke saath.</p>
+      <div class="hero-stats">
+        <div><b id="stat-count">30</b><span>Games Listed</span></div>
+        <div><b>7</b><span>Categories</span></div>
+        <div><b>4.6★</b><span>Avg. Rating</span></div>
+      </div>
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="Game dhundho... jaise 'Bus' ya 'Free Fire'">
+      </div>
+    </div>
+    <div class="hero-panel">
+      <div id="topPreview"></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head">
+      <h2>Sabhi Top 30 Games</h2>
+      <p id="resultCount">30 games mil gaye</p>
+    </div>
+    <div class="grid" id="gameGrid"></div>
+  </div>
+</section>
+
+<!-- ================= PAGE 2: CATEGORIES ================= -->
+<section class="page" id="page-categories">
+  <div class="section" style="padding-top:50px;">
+    <div class="section-head">
+      <h2>Genre ke hisaab se</h2>
+      <p>Games ko unke type ke hisaab se browse karo</p>
+    </div>
+    <div id="categoryContainer"></div>
+  </div>
+</section>
+
+<!-- ================= PAGE 3: ABOUT ================= -->
+<section class="page" id="page-about">
+  <div class="about-wrap">
+    <div class="eyebrow">About this site</div>
+    <h2>Ye website kya hai?</h2>
+    <p>Ye ek simple ranking website hai jahan India ke sabse zyada khele jaane wale mobile games — Battle Royale, Racing, Simulator, Strategy aur Casual — sab ek hi jagah list kiye gaye hain. Har game ka naam, genre aur rating diya gaya hai taaki tumhe naya game dhundhne mein aasani ho.</p>
+    <p>Games ko download karne ke liye apne phone ke official app store (Google Play Store ya App Store) par jaakar game ka naam search karo — yahan se seedha download link nahi diya gaya hai.</p>
+
+    <div class="about-grid">
+      <div class="about-card">
+        <h4>📊 Ranking kaise hoti hai</h4>
+        <p>Popularity, downloads aur user rating ke andaaz se games ko order kiya gaya hai.</p>
+      </div>
+      <div class="about-card">
+        <h4>🔄 Update</h4>
+        <p>List time-time par update hoti rehti hai jaise naye games trend karte hain.</p>
+      </div>
+      <div class="about-card">
+        <h4>📱 Sabhi devices</h4>
+        <p>Website mobile, tablet aur desktop — sab par sahi se dikhti hai.</p>
+      </div>
+      <div class="about-card">
+        <h4>🎯 Free & Simple</h4>
+        <p>Koi login nahi, koi ads nahi — bas games ki list, seedha aur saaf.</p>
+      </div>
+    </div>
+
+    <div class="contact-box">
+      <h4 style="font-family:'Chakra Petch'; margin-bottom:8px;">Suggestion dena hai?</h4>
+      <p style="color:var(--muted); font-size:.88rem; margin:0;">Koi game miss ho gaya lagta hai? Is list ko easily edit karke naye games add kiye ja sakte hain — bas gameData list mein entry badhao.</p>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 priyansh.com · Ye ek independent fan-made ranking page hai, kisi game company se sambandhit nahi.</footer>
+
+<script>
+const gameData = [
+  {name:"Free Fire", genre:"Battle Royale", tag:"BR", rating:4.5, icon:"🔥", grad:"linear-gradient(135deg,#ff512f,#dd2476)", desc:"Fast-paced 4-minute battle royale matches, India ka sabse popular BR game."},
+  {name:"Free Fire MAX", genre:"Battle Royale", tag:"BR", rating:4.4, icon:"💥", grad:"linear-gradient(135deg,#f7971e,#ffd200)", desc:"Free Fire ka HD graphics version, better visuals aur smooth gameplay."},
+  {name:"BGMI", genre:"Battle Royale", tag:"BR", rating:4.3, icon:"🎯", grad:"linear-gradient(135deg,#f2994a,#f2c94c)", desc:"Battlegrounds Mobile India — 100-player realistic survival shooter."},
+  {name:"PUBG Mobile", genre:"Battle Royale", tag:"BR", rating:4.4, icon:"🪖", grad:"linear-gradient(135deg,#414345,#232526)", desc:"Original battle royale sensation jisne mobile gaming badal di."},
+  {name:"Call of Duty: Mobile", genre:"Shooter", tag:"FPS", rating:4.4, icon:"🔫", grad:"linear-gradient(135deg,#232526,#414345)", desc:"Multiplayer FPS aur battle royale, console-quality graphics ke saath."},
+  {name:"Bus Simulator: Ultimate", genre:"Simulator", tag:"SIM", rating:4.3, icon:"🚌", grad:"linear-gradient(135deg,#00b09b,#96c93d)", desc:"Apni khud ki bus company banao aur duniya bhar mein passengers le jao."},
+  {name:"Bus Simulator Indonesia", genre:"Simulator", tag:"SIM", rating:4.6, icon:"🚍", grad:"linear-gradient(135deg,#11998e,#38ef7d)", desc:"Indonesian roads par realistic bus driving, customizable liveries ke saath."},
+  {name:"Coach Bus Simulator", genre:"Simulator", tag:"SIM", rating:4.1, icon:"🚐", grad:"linear-gradient(135deg,#2193b0,#6dd5ed)", desc:"Europe ki sadko par luxury coach bus chalane ka mazaa."},
+  {name:"Euro Truck Driver", genre:"Simulator", tag:"SIM", rating:4.2, icon:"🚛", grad:"linear-gradient(135deg,#485563,#29323c)", desc:"European highways par cargo delivery karne wala truck driving game."},
+  {name:"Car Parking Multiplayer", genre:"Simulator", tag:"SIM", rating:4.4, icon:"🅿️", grad:"linear-gradient(135deg,#396afc,#2948ff)", desc:"Open-world car parking aur driving simulator, multiplayer ke saath."},
+  {name:"Hill Climb Racing 2", genre:"Racing", tag:"RACE", rating:4.3, icon:"🏔️", grad:"linear-gradient(135deg,#f7b733,#fc4a1a)", desc:"Physics-based uphill racing, funny vehicles aur tricky terrain."},
+  {name:"Asphalt 9: Legends", genre:"Racing", tag:"RACE", rating:4.3, icon:"🏎️", grad:"linear-gradient(135deg,#e52d27,#b31217)", desc:"Arcade-style high-speed racing top sports cars ke saath."},
+  {name:"Real Racing 3", genre:"Racing", tag:"RACE", rating:4.3, icon:"🏁", grad:"linear-gradient(135deg,#c31432,#240b36)", desc:"Realistic tracks aur licensed cars wala premium racing experience."},
+  {name:"Clash of Clans", genre:"Strategy", tag:"STRAT", rating:4.5, icon:"🏰", grad:"linear-gradient(135deg,#f7971e,#ffd200)", desc:"Village banao, army train karo aur dusre players par attack karo."},
+  {name:"Clash Royale", genre:"Strategy", tag:"STRAT", rating:4.5, icon:"👑", grad:"linear-gradient(135deg,#8e2de2,#4a00e0)", desc:"Real-time card battle game jisme tower destroy karke jeetna hai."},
+  {name:"Brawl Stars", genre:"Strategy", tag:"MOBA", rating:4.5, icon:"⭐", grad:"linear-gradient(135deg,#f857a6,#ff5858)", desc:"Fast 3-minute team battles unique brawlers ke saath."},
+  {name:"Mobile Legends: Bang Bang", genre:"Strategy", tag:"MOBA", rating:4.3, icon:"⚔️", grad:"linear-gradient(135deg,#654ea3,#eaafc8)", desc:"5v5 MOBA game jisme heroes ke saath teamwork karke jeetna hai."},
+  {name:"Genshin Impact", genre:"Adventure", tag:"RPG", rating:4.6, icon:"🗡️", grad:"linear-gradient(135deg,#43cea2,#185a9d)", desc:"Open-world action RPG anime-style graphics aur elemental combat ke saath."},
+  {name:"Subway Surfers", genre:"Casual", tag:"RUNNER", rating:4.5, icon:"🛹", grad:"linear-gradient(135deg,#f953c6,#b91d73)", desc:"Endless runner jisme train tracks par daudte hue coins collect karne hain."},
+  {name:"Temple Run 2", genre:"Casual", tag:"RUNNER", rating:4.4, icon:"🏃", grad:"linear-gradient(135deg,#ff9966,#ff5e62)", desc:"Jungle temple se bhaagte hue obstacles avoid karna hai."},
+  {name:"Candy Crush Saga", genre:"Casual", tag:"PUZZLE", rating:4.6, icon:"🍬", grad:"linear-gradient(135deg,#ff6a88,#ff99ac)", desc:"Match-3 puzzle game jo duniya bhar mein sabse zyada khela jaata hai."},
+  {name:"Ludo King", genre:"Casual", tag:"BOARD", rating:4.5, icon:"🎲", grad:"linear-gradient(135deg,#ff512f,#f09819)", desc:"Classic Ludo board game online, dosto ke saath multiplayer mode mein."},
+  {name:"8 Ball Pool", genre:"Casual", tag:"SPORTS", rating:4.5, icon:"🎱", grad:"linear-gradient(135deg,#232526,#414345)", desc:"Online pool game jisme tables par shots lagakar level up karna hai."},
+  {name:"Among Us", genre:"Casual", tag:"PARTY", rating:4.3, icon:"🛸", grad:"linear-gradient(135deg,#e100ff,#7f00ff)", desc:"Spaceship crew mein chhupe imposter ko dhundhne wala party game."},
+  {name:"Stumble Guys", genre:"Casual", tag:"PARTY", rating:4.4, icon:"🏃‍♂️", grad:"linear-gradient(135deg,#ff9a00,#ff6a00)", desc:"Battle royale obstacle course jisme 32 players race karte hain."},
+  {name:"Minecraft", genre:"Sandbox", tag:"SANDBOX", rating:4.5, icon:"🧱", grad:"linear-gradient(135deg,#56ab2f,#a8e063)", desc:"Block-based world banane aur explore karne wala legendary sandbox game."},
+  {name:"Roblox", genre:"Sandbox", tag:"SANDBOX", rating:4.4, icon:"🧩", grad:"linear-gradient(135deg,#00b4db,#0083b0)", desc:"Millions of user-created games khelne wala platform, ek jagah sab kuch."},
+  {name:"Township", genre:"Simulation", tag:"SIM", rating:4.6, icon:"🏘️", grad:"linear-gradient(135deg,#56ccf2,#2f80ed)", desc:"Farming aur city-building simulation game, apna shehar banao."},
+  {name:"Coin Master", genre:"Casual", tag:"SLOT", rating:4.4, icon:"🪙", grad:"linear-gradient(135deg,#f2994a,#f2c94c)", desc:"Slot-machine style village building game, dosto ke villages raid karo."},
+  {name:"Pokémon GO", genre:"Adventure", tag:"AR", rating:4.1, icon:"⚡", grad:"linear-gradient(135deg,#ffd200,#f7971e)", desc:"Real world mein ghoomte hue Pokémon catch karne wala AR game."},
+  {name:"Indian Bike Driving 3D", genre:"Simulator", tag:"SIM", rating:4.2, icon:"🏍️", grad:"linear-gradient(135deg,#f857a6,#ff5858)", desc:"Indian roads par bike aur car driving ka realistic open-world simulator."},
+  {name:"Bus Simulator 2023", genre:"Simulator", tag:"SIM", rating:4.2, icon:"🚌", grad:"linear-gradient(135deg,#00c6ff,#0072ff)", desc:"Naye routes aur buses ke saath detailed city-to-city bus driving game."},
+  {name:"FAU-G", genre:"Battle Royale", tag:"BR", rating:3.9, icon:"🎖️", grad:"linear-gradient(135deg,#134e5e,#71b280)", desc:"Fearless and United Guards — Indian action-battle royale game."},
+  {name:"Standoff 2", genre:"Shooter", tag:"FPS", rating:4.4, icon:"🎯", grad:"linear-gradient(135deg,#0f2027,#2c5364)", desc:"Free Fire jaisa fast-paced competitive team-based FPS shooter."}
+];
+
+function starString(r){
+  const full = Math.round(r);
+  return "★".repeat(full) + "☆".repeat(5-full);
+}
+
+function renderGrid(list){
+  const grid = document.getElementById('gameGrid');
+  grid.innerHTML = list.map((g,i)=>`
+    <div class="card">
+      <div class="badge">${i+1}</div>
+      <div class="card-top">
+        <div class="icon-tile" style="background:${g.grad}">${g.icon}</div>
+        <div>
+          <h3>${g.name}</h3>
+          <span class="tag">${g.tag}</span>
+        </div>
+      </div>
+      <p class="desc">${g.desc}</p>
+      <div class="card-foot">
+        <span>${g.genre}</span>
+        <span class="stars">${starString(g.rating)} <span style="color:var(--muted)">${g.rating}</span></span>
+      </div>
+    </div>
+  `).join('');
+  document.getElementById('resultCount').textContent = list.length + " games mil gaye";
+}
+
+function renderPreview(){
+  const top5 = gameData.slice(0,5);
+  document.getElementById('topPreview').innerHTML = top5.map((g,i)=>`
+    <div class="rank-row">
+      <div class="rank-num">${i+1}</div>
+      <div class="rank-icon" style="background:${g.grad}">${g.icon}</div>
+      <div class="rank-name">${g.name}</div>
+      <div class="rank-genre">${g.genre}</div>
+    </div>
+  `).join('');
+}
+
+function renderCategories(){
+  const cats = {};
+  gameData.forEach(g=>{ (cats[g.genre] = cats[g.genre]||[]).push(g); });
+  const colors = ["#00e5ff","#ff2e63","#ffc145","#56ab2f","#8e2de2","#f7971e","#43cea2"];
+  let i=0;
+  const container = document.getElementById('categoryContainer');
+  container.innerHTML = Object.keys(cats).map(cat=>{
+    const color = colors[i++ % colors.length];
+    return `
+    <div class="cat-block">
+      <div class="cat-title">
+        <div class="dot" style="background:${color}"></div>
+        <h3>${cat}</h3>
+        <span>${cats[cat].length} games</span>
+      </div>
+      <div class="grid">
+        ${cats[cat].map((g)=>{
+          const rank = gameData.indexOf(g)+1;
+          return `
+          <div class="card">
+            <div class="badge">${rank}</div>
+            <div class="card-top">
+              <div class="icon-tile" style="background:${g.grad}">${g.icon}</div>
+              <div>
+                <h3>${g.name}</h3>
+                <span class="tag">${g.tag}</span>
+              </div>
+            </div>
+            <p class="desc">${g.desc}</p>
+            <div class="card-foot">
+              <span>${g.genre}</span>
+              <span class="stars">${starString(g.rating)} <span style="color:var(--muted)">${g.rating}</span></span>
+            </div>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// search
+document.getElementById('searchInput').addEventListener('input', (e)=>{
+  const q = e.target.value.toLowerCase().trim();
+  const filtered = gameData.filter(g => g.name.toLowerCase().includes(q) || g.genre.toLowerCase().includes(q));
+  renderGrid(filtered);
+});
+
+// nav
+document.querySelectorAll('.nav-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    document.getElementById('page-'+btn.dataset.page).classList.add('active');
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+});
+
+renderGrid(gameData);
+renderPreview();
+renderCategories();
+document.getElementById('stat-count').textContent = gameData.length;
+</script>
+</body>
+</html>
